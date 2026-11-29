@@ -1,3 +1,9 @@
 .config/herdr/*.log
 .config/herdr/session.json
 .config/herdr/session-snapshots
+
+# Floating island bar setup: Tici-PC only (needs the PC's top window gap).
+{{- if ne .chezmoi.hostname "Tici-PC" }}
+.config/noctalia/island.toml
+.config/noctalia/scripts
+{{- end }}

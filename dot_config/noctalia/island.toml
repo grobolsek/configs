@@ -1,0 +1,212 @@
+# Floating island bar + full bar, popup style, workspace style and plugins.
+# Noctalia auto-loads this file; it overrides config.toml.
+# Managed by chezmoi on Tici-PC only (the bars do not reserve space, so this
+# relies on the 41 px top gap in hypr/config/decorations.lua for Tici-PC).
+# The full bar is shown/hidden by ~/.config/noctalia/scripts/bar-expand.py.
+# Note: settings saved from the Settings window go to
+# ~/.local/state/noctalia/settings.toml and override this file.
+
+
+[bar]
+    order = [ "default", "full" ]
+
+    [bar.default]
+        background_opacity = 0.0
+        border_width = 0.0
+        capsule_thickness = 1.0
+        center = [ "group:island" ]
+        compositor_blur = false
+        concave_edge_corners = false
+        end = [  ]
+        layer = "top"
+        margin_edge = 4
+        margin_ends = "30%"
+        reserve_space = false
+        scale = 1.0000000074505806
+        shadow = false
+        start = [  ]
+        thickness = 30
+        widget_spacing = 6
+
+        [[bar.default.capsule_group]]
+            accordion = false
+            accordion_direction = "end"
+            border = ""
+            border_width = 0.0
+            enabled = true
+            fill = "surface"
+            id = "island"
+            members = [ "clock_mini", "spacer_4", "workspaces_mini", "spacer_3", "notifications", "battery", "volume" ]
+            opacity = 1.0
+            padding = 12.0
+            radius = 15.0
+            widget_spacing = 10
+
+    [bar.full]
+        auto_hide = true
+        auto_hide_delay_ms = 10000
+        background_opacity = 1.0
+        border_width = 0.0
+        center = [ "fullscreen_dot_pad", "workspaces", "spacer_7", "bar_2", "fullscreen_dot" ]
+        concave_edge_corners = false
+        end = [ "widget", "bar_3", "spacer_6", "bar", "spacer_5", "media", "keyboard_layout", "tray", "notifications", "volume" ]
+        layer = "overlay"
+        margin_edge = 4
+        margin_ends = 240
+        radius = 15
+        radius_bottom_left = 15
+        radius_bottom_right = 15
+        radius_top_left = 15
+        radius_top_right = 15
+        reserve_space = false
+        scale = 1.0000000074505806
+        shadow = true
+        show_on_workspace_switch = false
+        start = [ "launcher", "clock", "spacer_1", "group:g1" ]
+        thickness = 30
+
+        [[bar.full.capsule_group]]
+            accordion = false
+            accordion_direction = "end"
+            border = ""
+            border_width = 1.0
+            enabled = true
+            fill = "on_secondary"
+            id = "g1"
+            members = [ "temp", "sysmon_2", "sysmon_3" ]
+            opacity = 1.0
+            padding = 6.0
+
+[shell]
+    button_borders = false
+    card_borders = false
+    corner_radius_scale = 1.5
+    input_borders = false
+    panel_anchor_bar = "full"
+    popup_borders = false
+    popup_shadows = true
+
+    [shell.panel]
+        borders = false
+        control_center_placement = "floating"
+        floating_offset = 8
+        launcher_placement = "floating"
+        shadow = true
+        transparency_mode = "solid"
+        wallpaper_placement = "floating"
+
+    [shell.shadow]
+        alpha = 0.7
+        direction = "down"
+
+[widget]
+
+    [widget.audio_visualizer]
+        bands = 99
+        show_wave = true
+        show_when_idle = true
+
+    [widget.bar]
+        type = "lfdominguez/claude-sessions:bar"
+
+    [widget.bar_2]
+        type = "soulmanyes/workspace-restore:bar"
+
+    [widget.bar_3]
+        type = "rylos/usb-manager:bar"
+
+    [widget.battery]
+        device = "auto"
+
+    [widget.clock]
+        anchor = false
+        format = "{:%H:%M %A %d. %m. %y}"
+
+    [widget.clock_mini]
+        format = "{:%H:%M}"
+        tooltip_format = "{:%A, %d. %m. %Y}"
+        type = "clock"
+
+    [widget.keyboard_layout]
+        show_glyph = false
+
+    [widget.media]
+        art_size = 24
+        peek = true
+        rotate_album_art = true
+
+    [widget.spacer_2]
+        type = "spacer"
+
+    [widget.spacer_3]
+        type = "spacer"
+
+    [widget.spacer_4]
+        type = "spacer"
+
+    [widget.spacer_5]
+        type = "spacer"
+
+    [widget.spacer_6]
+        type = "spacer"
+
+    [widget.spacer_7]
+        type = "spacer"
+
+    [widget.taskbar]
+        show_all_outputs = true
+
+    [widget.tray]
+        enabled = false
+
+    [widget.volume]
+        show_label = false
+
+    [widget.widget]
+        type = "cero800/arch-audit:widget"
+
+    [widget.workspaces]
+        active_pill_size = 1.0
+        anchor = true
+        capsule = false
+        empty_color = "outline_variant"
+        focused_color = "primary"
+        inactive_pill_size = 0.5
+        occupied_color = "on_surface_variant"
+        pill_scale = 0.6000000000000001
+        show_labels = false
+        style = "regular"
+
+    [widget.workspaces_mini]
+        active_pill_size = 1.0
+        anchor = false
+        empty_color = "outline_variant"
+        focused_color = "primary"
+        inactive_pill_size = 0.5
+        occupied_color = "on_surface_variant"
+        pill_scale = 0.6000000000000001
+        show_labels = false
+        type = "workspaces"
+
+[plugin_settings]
+
+    [plugin_settings."cero800/arch-audit"]
+        panel_placement = "floating"
+
+    [plugin_settings."dunarand/tmux-provider"]
+        use_tmuxp = true
+
+    [plugin_settings."lfdominguez/claude-sessions"]
+        panel_placement = "floating"
+
+    [plugin_settings."nightwatch75/file-search"]
+        panel_placement = "floating"
+
+    [plugin_settings."noctalia/wallpaper_depth"]
+        manager_placement = "floating"
+
+    [plugin_settings."rylos/usb-manager"]
+        panel_placement = "floating"
+
+[plugins]
+    enabled = [ "matic/fullscreen-dot", "nightwatch75/file-search", "dunarand/tmux-provider", "ashur-d/nvim-projects", "cero800/arch-audit", "rylos/usb-manager", "soulmanyes/workspace-restore", "lfdominguez/claude-sessions", "noctalia/wallpaper_depth", "matic/theme-picker" ]
