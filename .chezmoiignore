@@ -2,8 +2,11 @@
 .config/herdr/session.json
 .config/herdr/session-snapshots
 
-# Floating island bar setup: Tici-PC only (needs the PC's top window gap).
+.config/quickshell/island/README.md
+
+# Quickshell bar and panel style: Tici-PC only.
 {{- if ne .chezmoi.hostname "Tici-PC" }}
-.config/noctalia/island.toml
-.config/noctalia/scripts
+.config/noctalia/panels.toml
+.config/quickshell
+.local/bin/qs-bar
 {{- end }}

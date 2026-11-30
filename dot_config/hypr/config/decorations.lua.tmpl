@@ -9,7 +9,7 @@ hl.config({
           extend_border_grab_area = 0,
         {{- else if eq .chezmoi.hostname "Tici-PC" }}
           gaps_in = 3,
-          gaps_out = { top = 41, right = 8, bottom = 8, left = 8 }, -- top leaves room for the Noctalia bar (bars do not reserve space)
+          gaps_out = 8,
           border_size = 2,
           extend_border_grab_area = 10,
         {{- end }}

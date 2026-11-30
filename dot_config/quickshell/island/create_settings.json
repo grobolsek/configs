@@ -1,0 +1,8 @@
+{
+    "cardCloseAfter": 300,
+    "collapseAfter": 10000,
+    "flash": true,
+    "hoverDwell": 400,
+    "hoverOpen": 120,
+    "mode": "pills"
+}

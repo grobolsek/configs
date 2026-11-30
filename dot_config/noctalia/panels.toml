@@ -1,0 +1,47 @@
+# Popup/panel style and enabled plugins.
+# Noctalia auto-loads this file; it overrides config.toml.
+# The bar itself is in config.toml. (The floating island bar lives on the new-bar branch.)
+
+[shell]
+    button_borders = false
+    card_borders = false
+    corner_radius_scale = 1.5
+    input_borders = false
+    popup_borders = false
+    popup_shadows = true
+
+    [shell.panel]
+        borders = false
+        control_center_placement = "floating"
+        floating_offset = 8
+        launcher_placement = "floating"
+        shadow = true
+        transparency_mode = "solid"
+        wallpaper_placement = "floating"
+
+    [shell.shadow]
+        alpha = 0.7
+        direction = "down"
+
+[plugin_settings]
+
+    [plugin_settings."cero800/arch-audit"]
+        panel_placement = "floating"
+
+    [plugin_settings."dunarand/tmux-provider"]
+        use_tmuxp = true
+
+    [plugin_settings."lfdominguez/claude-sessions"]
+        panel_placement = "floating"
+
+    [plugin_settings."nightwatch75/file-search"]
+        panel_placement = "floating"
+
+    [plugin_settings."noctalia/wallpaper_depth"]
+        manager_placement = "floating"
+
+    [plugin_settings."rylos/usb-manager"]
+        panel_placement = "floating"
+
+[plugins]
+    enabled = [ "matic/fullscreen-dot", "nightwatch75/file-search", "dunarand/tmux-provider", "ashur-d/nvim-projects", "cero800/arch-audit", "rylos/usb-manager", "soulmanyes/workspace-restore", "lfdominguez/claude-sessions", "noctalia/wallpaper_depth", "matic/theme-picker" ]

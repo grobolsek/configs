@@ -1,0 +1,35 @@
+#!/usr/bin/env bash
+# Switch between the Noctalia bar and the Quickshell island bar.
+# Only one saved setting changes: Noctalia's popup offset (popups are moved off
+# screen while the Quickshell bar shows them itself). "qs-bar off" restores it.
+set -u
+
+running() { qs list --all 2>/dev/null | grep -q 'quickshell/island/'; }
+bind() { hyprctl eval "hl.unbind(\"SUPER + B\"); hl.bind(\"SUPER + B\", hl.dsp.exec_cmd(\"$HOME/.local/bin/qs-bar expand\"))" >/dev/null; }
+popup_offset() { noctalia msg config-set notification.offset_y "$1" >/dev/null; }
+
+on() {
+    noctalia msg bar-hide >/dev/null
+    noctalia msg osd-disable >/dev/null          # the island shows volume/mic itself
+    running || qs -c island -d >/dev/null
+    if running; then popup_offset 6000; bind; else echo "the Quickshell bar did not start" >&2; off; return 1; fi
+}
+off() {
+    qs -c island kill >/dev/null 2>&1
+    hyprctl eval 'hl.unbind("SUPER + B")' >/dev/null
+    popup_offset 8
+    noctalia msg osd-enable >/dev/null
+    noctalia msg bar-show >/dev/null
+}
+
+case "${1:-}" in
+    on) on ;;
+    off) off ;;
+    toggle) if running; then off; else on; fi ;;
+    mode) qs -c island ipc call bar mode "${2:-toggle}" ;;
+    expand) qs -c island ipc call bar toggle ;;
+    _bind) bind ;;
+    *) echo "usage: qs-bar on|off|toggle        switch between the Quickshell bar and the Noctalia bar
+       qs-bar mode [island|pills]   switch layout (no argument: toggle)
+       qs-bar expand                expand/collapse the island (Super+B)" ;;
+esac
