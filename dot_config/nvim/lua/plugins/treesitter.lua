@@ -19,7 +19,16 @@ return {
         "css",
         "markdown",
         "markdown_inline",
+        "yaml", -- markdown frontmatter
+        "latex", -- $math$ in markdown (rendered as images by snacks)
       })
+    end,
+    config = function(_, opts)
+      require("nvim-treesitter").setup(opts)
+      -- Install whatever from the list is missing (does nothing once they are all there).
+      -- NvChad's own :TSInstallAll cannot read this list, so without this only
+      -- manually installed parsers exist and other languages fall back to regex colors.
+      require("nvim-treesitter").install(opts.ensure_installed)
     end,
   },
 }
