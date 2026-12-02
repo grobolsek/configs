@@ -10,7 +10,3 @@ dependencies = ["python3"]
 [[widget]]
 id    = "dot"
 entry = "widget.luau"
-
-[[widget]]
-id    = "pad"
-entry = "pad.luau"

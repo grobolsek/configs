@@ -1,0 +1,15 @@
+id          = "matic/theme-picker"
+name        = "Theme Picker"
+version     = "1.0.0"
+plugin_api  = 24
+author      = "matic"
+icon        = "palette"
+description = "Pick a color scheme from the launcher (/theme), with a color swatch per theme."
+dependencies = ["python3", "magick", "noctalia"]
+
+[[launcher_provider]]
+id = "launcher"
+entry = "launcher.luau"
+prefix = "theme"
+glyph = "palette"
+include_in_global_search = false

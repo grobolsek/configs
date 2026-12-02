@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# Regenerate theme-picker swatches when the generator changes.
+# gen-swatches.py hash: {{ include "dot_local/share/noctalia/plugins/theme-picker/gen-swatches.py" | sha256sum }}
+command -v magick >/dev/null && command -v noctalia >/dev/null || exit 0
+python3 -I "$HOME/.local/share/noctalia/plugins/theme-picker/gen-swatches.py" >/dev/null
