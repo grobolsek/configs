@@ -4,5 +4,6 @@
     "flash": true,
     "hoverDwell": 400,
     "hoverOpen": 120,
+    "mainMonitor": "DP-3",
     "mode": "pills"
 }

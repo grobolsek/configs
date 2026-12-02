@@ -11,6 +11,8 @@ Singleton {
     readonly property int collapseAfter: a.collapseAfter
     readonly property int cardCloseAfter: a.cardCloseAfter
     readonly property bool flash: a.flash
+    readonly property string mainMonitor: a.mainMonitor   // gets all three pills; "" = every monitor
+    readonly property bool mainPresent: Quickshell.screens.some(s => s.name === a.mainMonitor)
 
     function setMode(m) { a.mode = m; file.writeAdapter(); }
 
@@ -28,6 +30,7 @@ Singleton {
             property int collapseAfter: 10000
             property int cardCloseAfter: 300
             property bool flash: true
+            property string mainMonitor: "DP-3"
         }
     }
 }

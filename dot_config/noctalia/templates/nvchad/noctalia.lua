@@ -59,4 +59,8 @@ M = require("base46").override_theme(M, "noctalia")
 
 M.type = "{{mode}}"
 
+-- The wallpaper palette has only about three hues, so code colors are fixed
+-- (PyCharm-like) instead: ~/.config/nvim/lua/configs/syntax_colors.lua
+require "configs.syntax_colors"(M)
+
 return M

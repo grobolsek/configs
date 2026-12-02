@@ -10,6 +10,8 @@ PanelWindow {
     screen: modelData
 
     readonly property bool island: Settings.mode === "island"
+    // other monitors only show the middle pill (all do if the main one is unplugged)
+    readonly property bool main: !Settings.mainPresent || screen.name === Settings.mainMonitor
     property bool expanded: false
     property string card: ""
     property string cardPill: ""
@@ -22,7 +24,7 @@ PanelWindow {
     color: "transparent"
     // windows start 8 px (gaps_out) below this, i.e. 41 px from the top
     exclusionMode: ExclusionMode.Normal
-    exclusiveZone: Theme.barTop + Theme.barHeight - 1
+    exclusiveZone: Theme.barTop + Theme.barHeight - 2
     WlrLayershell.namespace: "qs-island"
     WlrLayershell.layer: WlrLayer.Top
     WlrLayershell.keyboardFocus: WlrKeyboardFocus.None
@@ -49,7 +51,7 @@ PanelWindow {
     readonly property bool hoverOpens: !island || expanded   // the small island expands on hover instead
     readonly property var zonePill: cardPill === "left" ? left : cardPill === "right" ? right : center
     // new notifications grow out of the right pill (pills) or the island
-    readonly property var toastPill: island ? center : right
+    readonly property var toastPill: island || !main ? center : right
     readonly property bool toast: Notifs.popups.some(p => p.screen === screen.name)
     function cardOf(p) { return card !== "" && zonePill === p ? card : toast && toastPill === p ? "Toast" : ""; }
     readonly property bool inZone: zonePill.hovered          // pointer on the open card or its pill
@@ -63,7 +65,7 @@ PanelWindow {
         if (card === name) { closeCard(); return; }
         if (island) expanded = true;
         const onLeft = ["Calendar", "System"].includes(name);
-        const p = island || ["Calendar", "Audio"].includes(name) ? center : ["System", "Claude"].includes(name) ? left : right;
+        const p = island || !main || ["Calendar", "Audio"].includes(name) ? center : ["System", "Claude"].includes(name) ? left : right;
         p.anchorX = p.width * (onLeft ? 0.2 : 0.8);
         cardPill = p === left ? "left" : p === right ? "right" : "center";
         card = name;
@@ -91,7 +93,7 @@ PanelWindow {
     Pill {
         id: left
         bar: bar
-        active: !bar.island
+        active: !bar.island && bar.main
         x: 8; y: Theme.barTop
         headerWidth: leftRow.implicitWidth + 14
         cardName: bar.cardOf(left)
@@ -100,7 +102,7 @@ PanelWindow {
     Pill {
         id: right
         bar: bar
-        active: !bar.island
+        active: !bar.island && bar.main
         x: bar.width - width - 8; y: Theme.barTop
         headerWidth: rightRow.implicitWidth + 14
         cardName: bar.cardOf(right)

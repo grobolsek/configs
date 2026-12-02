@@ -7,13 +7,7 @@ return {
     opts = {},
   },
 
-  -- Renders headings, tables and checkboxes nicely inside markdown buffers
-  {
-    "MeanderingProgrammer/render-markdown.nvim",
-    ft = { "markdown" },
-    dependencies = { "nvim-treesitter/nvim-treesitter" },
-    opts = {},
-  },
+  -- Markdown rendering/preview plugins are in lua/plugins/markdown.lua
 
   -- Session saving (:Obsession), pairs with tmux-resurrect
   {

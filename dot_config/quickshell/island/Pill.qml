@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Effects
 import QtQuick.Shapes
 import qs.services
+import qs.cards as Cards
 
 // A floating pill. When `cardName` is set, a card grows out of its bottom edge
 // and the two read as one shape (concave corners where they meet).
@@ -77,7 +78,17 @@ Item {
             Behavior on opacity { NumberAnimation { duration: 200 } }
             // keep the old card while it shrinks away
             property string shown: ""
-            source: shown ? Qt.resolvedUrl("cards/" + shown + ".qml") : ""
+            sourceComponent: cards[shown] ?? null
+            // referenced here (not by file name) so saving a card reloads the bar
+            readonly property var cards: ({ Calendar: calendarC, System: systemC, Audio: audioC, MediaCard: mediaC, Claude: claudeC, Notifications: notifC, Audit: auditC, Toast: toastC })
+            Component { id: calendarC; Cards.Calendar {} }
+            Component { id: systemC; Cards.System {} }
+            Component { id: audioC; Cards.Audio {} }
+            Component { id: mediaC; Cards.MediaCard {} }
+            Component { id: claudeC; Cards.Claude {} }
+            Component { id: notifC; Cards.Notifications {} }
+            Component { id: auditC; Cards.Audit {} }
+            Component { id: toastC; Cards.Toast {} }
             Connections {
                 target: root
                 function onCardNameChanged() { if (root.cardName !== "") loader.shown = root.cardName; }
