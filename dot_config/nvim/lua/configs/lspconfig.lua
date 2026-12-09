@@ -37,6 +37,18 @@ vim.lsp.config("ruff", {
   end,
 })
 
+-- pyright only sees the venv that was active when nvim started. Point it at the
+-- project's .venv (uv, python -m venv, ...) so imports resolve without activating.
+vim.lsp.config("pyright", {
+  before_init = function(_, config)
+    local python = config.root_dir and (config.root_dir .. "/.venv/bin/python")
+    if python and vim.uv.fs_stat(python) then
+      config.settings.python = config.settings.python or {}
+      config.settings.python.pythonPath = python
+    end
+  end,
+})
+
 -- -----------------------------------------------------------------------------
 -- Java
 -- -----------------------------------------------------------------------------

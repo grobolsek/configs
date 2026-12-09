@@ -57,6 +57,45 @@ map("n", "<leader>gg", function()
   vim.cmd.startinsert()
 end, { desc = "git lazygit" })
 
+-- Terminal splits (overrides NvChad's <leader>h/v and <A-h>/<A-v>). NvChad splits
+-- whatever window has focus, so from nvim-tree the terminal ended up squeezed
+-- inside the explorer. Jump to a main editing window first.
+local function focus_main_win()
+  if vim.bo.filetype ~= "NvimTree" then
+    return
+  end
+  for _, win in ipairs(vim.api.nvim_tabpage_list_wins(0)) do
+    local buf = vim.api.nvim_win_get_buf(win)
+    if vim.api.nvim_win_get_config(win).relative == "" and vim.bo[buf].filetype ~= "NvimTree" then
+      vim.api.nvim_set_current_win(win)
+      return
+    end
+  end
+end
+
+map("n", "<leader>h", function()
+  focus_main_win()
+  require("nvchad.term").new { pos = "sp" }
+  -- <Esc> leaves terminal mode, only in this terminal (buffer-local), so Esc still
+  -- reaches programs like Claude Code or lazygit in other terminals.
+  map("t", "<Esc>", "<C-\\><C-n>", { buffer = 0, desc = "terminal exit terminal mode" })
+end, { desc = "terminal new horizontal term" })
+
+map("n", "<leader>v", function()
+  focus_main_win()
+  require("nvchad.term").new { pos = "vsp" }
+end, { desc = "terminal new vertical term" })
+
+map({ "n", "t" }, "<A-h>", function()
+  focus_main_win()
+  require("nvchad.term").toggle { pos = "sp", id = "htoggleTerm" }
+end, { desc = "terminal toggleable horizontal term" })
+
+map({ "n", "t" }, "<A-v>", function()
+  focus_main_win()
+  require("nvchad.term").toggle { pos = "vsp", id = "vtoggleTerm" }
+end, { desc = "terminal toggleable vertical term" })
+
 -- map({ "n", "i", "v" }, "<C-s>", "<cmd> w <cr>")
 
 -- Tmux-aware window navigation.
